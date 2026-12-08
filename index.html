@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>After Glow — Farewell Party 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --ink-soft:#4a4a4a;
+    --paper:#ffffff;
+    --card:#fbf9f4;
+    --card-border:#ece6d6;
+    --gold-1:#9c7a1f;
+    --gold-2:#d4af37;
+    --gold-3:#b8860b;
+    --shadow: 0 2px 14px rgba(0,0,0,0.06);
+    --shadow-deep: 0 8px 30px rgba(0,0,0,0.10);
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align:center;
+    padding:64px 20px 36px;
+    position:relative;
+  }
+  .hero::after{
+    content:"";
+    display:block;
+    width:64px;
+    height:2px;
+    margin:28px auto 0;
+    background:linear-gradient(90deg, transparent, var(--gold-2), transparent);
+  }
+  .title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(2.6rem, 9vw, 5.2rem);
+    line-height:1.05;
+    margin:0;
+    letter-spacing:0.01em;
+    background:linear-gradient(115deg, var(--gold-1) 0%, var(--gold-2) 32%, #f1da7e 50%, var(--gold-2) 68%, var(--gold-3) 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 7s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .subtitle{
+    margin:14px 0 0;
+    font-size:clamp(1rem, 2.6vw, 1.3rem);
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .tagline{
+    margin:10px 0 0;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.15rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .title{animation:none;}
+  }
+
+  /* ---------- TABS ---------- */
+  .container{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 18px 100px;
+  }
+  .tabs{
+    display:flex;
+    gap:8px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:999px;
+    padding:5px;
+    max-width:480px;
+    margin:0 auto 36px;
+  }
+  .tab-btn{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:11px 14px;
+    border-radius:999px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all 0.25s ease;
+  }
+  .tab-btn.active{
+    background:var(--ink);
+    color:#fff;
+    box-shadow:var(--shadow);
+  }
+
+  .panel{display:none;}
+  .panel.active{display:block; animation:fadeIn 0.3s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .section-head h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.9rem;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .section-head p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+  }
+
+  /* ---------- FORM CARD ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    margin-bottom:28px;
+  }
+  label{
+    display:block;
+    font-size:0.82rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    margin-top:16px;
+  }
+  label:first-of-type{margin-top:0;}
+  .hint{
+    font-size:0.78rem;
+    color:#8a8a8a;
+    font-weight:400;
+    margin-top:2px;
+    margin-bottom:0;
+  }
+  input[type="text"], input[type="tel"], textarea{
+    width:100%;
+    border:1.5px solid var(--card-border);
+    background:#fff;
+    border-radius:10px;
+    padding:11px 13px;
+    font-family:'Inter',sans-serif;
+    font-size:0.95rem;
+    color:var(--ink);
+    transition:border-color 0.2s ease;
+  }
+  input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--gold-2);
+  }
+  textarea{resize:vertical; min-height:90px;}
+
+  .flair-row{
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+  }
+  .flair-btn{
+    flex:1;
+    border:1.5px solid var(--card-border);
+    background:#fff;
+    border-radius:10px;
+    padding:10px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:0.88rem;
+    cursor:pointer;
+    color:var(--ink-soft);
+    transition:all 0.2s ease;
+  }
+  .flair-btn.selected.question{
+    background:#eaf2ff;
+    border-color:#7fa8e0;
+    color:#2454a0;
+  }
+  .flair-btn.selected.suggestion{
+    background:#fff2e0;
+    border-color:#e0a85f;
+    color:#9c5f0a;
+  }
+
+  .submit-btn{
+    width:100%;
+    margin-top:20px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:13px;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:opacity 0.2s ease;
+  }
+  .submit-btn:hover{opacity:0.85;}
+  .submit-btn:disabled{opacity:0.5; cursor:not-allowed;}
+
+  .notice{
+    font-size:0.78rem;
+    color:#8a8a8a;
+    text-align:center;
+    margin-top:12px;
+    line-height:1.5;
+  }
+  .notice strong{color:var(--ink-soft);}
+
+  .status-msg{
+    text-align:center;
+    font-size:0.88rem;
+    font-weight:600;
+    margin-top:14px;
+    padding:10px;
+    border-radius:8px;
+    display:none;
+  }
+  .status-msg.success{display:block; background:#eafaf0; color:#1f7a48;}
+  .status-msg.error{display:block; background:#fdeaea; color:#a32424;}
+
+  /* ---------- MESSAGE FEED ---------- */
+  .feed{display:flex; flex-direction:column; gap:14px;}
+  .msg-card{
+    background:#fff;
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+  }
+  .msg-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .msg-author{
+    font-weight:700;
+    font-size:0.92rem;
+  }
+  .msg-author.anon{
+    color:#9a9a9a;
+    font-style:italic;
+    font-weight:600;
+  }
+  .badge{
+    font-size:0.7rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:3px 10px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .badge.question{background:#eaf2ff; color:#2454a0;}
+  .badge.suggestion{background:#fff2e0; color:#9c5f0a;}
+  .msg-text{
+    font-size:0.95rem;
+    line-height:1.55;
+    color:var(--ink);
+    margin:0 0 6px;
+    word-wrap:break-word;
+  }
+  .msg-time{
+    font-size:0.74rem;
+    color:#b0b0b0;
+  }
+  .reply-box{
+    margin-top:12px;
+    padding:12px 14px;
+    background:var(--card);
+    border-left:3px solid var(--gold-2);
+    border-radius:8px;
+  }
+  .reply-label{
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--gold-1);
+    margin-bottom:4px;
+  }
+  .reply-text{
+    font-size:0.92rem;
+    line-height:1.5;
+    margin:0;
+  }
+  .empty-state{
+    text-align:center;
+    color:#a0a0a0;
+    font-size:0.92rem;
+    padding:40px 20px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+  }
+
+  /* admin reply UI inside card */
+  .admin-reply-area{margin-top:12px;}
+  .admin-reply-area textarea{min-height:60px; font-size:0.9rem;}
+  .admin-reply-btn{
+    margin-top:8px;
+    background:var(--gold-3);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:8px 16px;
+    font-weight:700;
+    font-size:0.82rem;
+    cursor:pointer;
+  }
+
+  /* ---------- FOOTER / HIDDEN ADMIN ---------- */
+  footer{
+    text-align:center;
+    padding:50px 20px 30px;
+    color:#c9c9c9;
+    font-size:0.78rem;
+  }
+  .seal{
+    display:inline-block;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#e8e2d0;
+    margin-top:18px;
+    cursor:pointer;
+    transition:background 0.3s ease;
+    border:none;
+  }
+  .seal:hover{background:var(--gold-2);}
+
+  /* ---------- MODAL (admin login) ---------- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:28px 24px;
+    max-width:340px;
+    width:100%;
+    box-shadow:var(--shadow-deep);
+    text-align:center;
+  }
+  .modal h3{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.5rem;
+    margin:0 0 4px;
+  }
+  .modal p.sub{
+    color:var(--ink-soft);
+    font-size:0.85rem;
+    margin:0 0 18px;
+  }
+  .modal input{
+    text-align:center;
+    font-size:1.3rem;
+    letter-spacing:0.3em;
+    font-weight:700;
+  }
+  .modal-btns{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+  }
+  .modal-btns button{
+    flex:1;
+    border-radius:8px;
+    border:none;
+    padding:11px;
+    font-weight:700;
+    font-size:0.9rem;
+    cursor:pointer;
+  }
+  .modal-cancel{background:#f1f1f1; color:var(--ink-soft);}
+  .modal-submit{background:var(--ink); color:#fff;}
+  .modal-error{
+    color:#a32424;
+    font-size:0.85rem;
+    font-weight:600;
+    margin-top:10px;
+    display:none;
+  }
+
+  /* ---------- ADMIN BAR ---------- */
+  .admin-bar{
+    display:none;
+    max-width:760px;
+    margin:0 auto 18px;
+    background:#1a1a1a;
+    color:#fff;
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:0.85rem;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .admin-bar.active{display:flex;}
+  .admin-bar span{font-weight:600;}
+  .admin-bar button{
+    background:var(--gold-2);
+    color:#1a1a1a;
+    border:none;
+    border-radius:6px;
+    padding:6px 14px;
+    font-weight:700;
+    font-size:0.8rem;
+    cursor:pointer;
+  }
+
+  .app-card{
+    background:#fff;
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  .app-card .label-line{font-size:0.76rem; color:var(--ink-soft); font-weight:700; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:2px;}
+  .app-card .value-line{font-size:0.95rem; margin:0 0 12px;}
+  .lock-msg{
+    text-align:center;
+    color:#a0a0a0;
+    font-size:0.9rem;
+    padding:50px 20px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.2rem;
+  }
+
+  .loading-dots{text-align:center; color:#c0c0c0; padding:30px; font-size:0.9rem;}
+
+  /* ---------- VENUE ---------- */
+  .venue-card{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    margin-bottom:28px;
+    transition:box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .venue-card:hover{
+    box-shadow:var(--shadow-deep);
+    transform:translateY(-2px);
+  }
+  .venue-map-preview{
+    position:relative;
+    height:130px;
+    background:#e8e0d0;
+    overflow:hidden;
+  }
+  .venue-map-preview svg{
+    display:block;
+  }
+  .venue-map-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background 0.2s ease;
+  }
+  .venue-map-overlay span{
+    background:rgba(0,0,0,0.72);
+    color:#fff;
+    font-size:0.8rem;
+    font-weight:700;
+    padding:7px 16px;
+    border-radius:999px;
+    letter-spacing:0.03em;
+    opacity:0;
+    transition:opacity 0.2s ease;
+  }
+  .venue-card:hover .venue-map-overlay{background:rgba(0,0,0,0.08);}
+  .venue-card:hover .venue-map-overlay span{opacity:1;}
+  .venue-info{
+    background:#fff;
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .venue-label{
+    font-size:0.74rem;
+    font-weight:700;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin-bottom:3px;
+  }
+  .venue-name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.2;
+  }
+  .venue-cta{
+    font-size:0.75rem;
+    color:#a0a0a0;
+    margin-top:2px;
+  }
+  .venue-info > div:first-child{ flex:1; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1 class="title">After Glow</h1>
+  <p class="subtitle">Farewell Party 2026–27</p>
+  <p class="tagline">a few words before we go separate ways</p>
+</div>
+
+<div class="container">
+
+  <div class="admin-bar" id="adminBar">
+    <span id="adminName"></span>
+    <button onclick="adminLogout()">Log out</button>
+  </div>
+
+  <!-- VENUE (always visible, outside panels) -->
+  <a href="https://maps.app.goo.gl/6QGgFwfwvkQRgxmg8" target="_blank" rel="noopener noreferrer" class="venue-card" aria-label="View venue on Google Maps">
+      <div class="venue-map-preview">
+        <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="420" height="130" fill="#e8e0d0"/>
+          <rect x="0" y="48" width="420" height="14" fill="#f5f0e8"/>
+          <rect x="0" y="90" width="420" height="10" fill="#f5f0e8"/>
+          <rect x="60" y="0" width="10" height="130" fill="#f5f0e8"/>
+          <rect x="160" y="0" width="10" height="130" fill="#f5f0e8"/>
+          <rect x="280" y="0" width="8" height="130" fill="#f5f0e8"/>
+          <rect x="370" y="0" width="8" height="130" fill="#f5f0e8"/>
+          <rect x="12" y="12" width="44" height="32" rx="3" fill="#ddd4be"/>
+          <rect x="72" y="12" width="82" height="32" rx="3" fill="#ddd4be"/>
+          <rect x="172" y="12" width="100" height="32" rx="3" fill="#ddd4be"/>
+          <rect x="290" y="12" width="72" height="32" rx="3" fill="#ddd4be"/>
+          <rect x="12" y="64" width="44" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="72" y="64" width="82" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="172" y="64" width="100" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="290" y="64" width="72" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="12" y="102" width="44" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="72" y="102" width="82" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="172" y="102" width="100" height="22" rx="3" fill="#ddd4be"/>
+          <rect x="290" y="102" width="72" height="22" rx="3" fill="#ddd4be"/>
+          <ellipse cx="210" cy="79" rx="7" ry="3" fill="rgba(0,0,0,0.18)"/>
+          <path d="M210 28 C200 28 192 36 192 46 C192 58 210 76 210 76 C210 76 228 58 228 46 C228 36 220 28 210 28 Z" fill="#c0392b"/>
+          <circle cx="210" cy="46" r="7" fill="#fff"/>
+        </svg>
+        <div class="venue-map-overlay">
+          <span>Open in Google Maps ↗</span>
+        </div>
+      </div>
+      <div class="venue-info">
+        <div>
+          <div class="venue-label">📍 Venue</div>
+          <div class="venue-name">FTV Lounge Exotica Arcade</div>
+          <div class="venue-cta">Tap to view on Google Maps</div>
+        </div>
+      </div>
+    </a>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="messages">Messages</button>
+    <button class="tab-btn" data-tab="perform">Apply to Perform</button>
+    <button class="tab-btn" id="appsTabBtn" style="display:none;" data-tab="applications">Applications</button>
+  </div>
+
+  <!-- ===================== MESSAGES PANEL ===================== -->
+  <div class="panel active" id="panel-messages">
+
+    <div class="section-head">
+      <h2>Ask or suggest something</h2>
+      <p>Your message will be visible to everyone who visits this site.</p>
+    </div>
+
+    <div class="card">
+      <label>Your message</label>
+      <textarea id="msgText" placeholder="Type your question or suggestion here..."></textarea>
+
+      <label>Flair</label>
+      <div class="flair-row">
+        <button class="flair-btn question" id="flairQuestion" onclick="selectFlair('question')">❓ Question</button>
+        <button class="flair-btn suggestion" id="flairSuggestion" onclick="selectFlair('suggestion')">💡 Suggestion</button>
+      </div>
+
+      <label>Your name <span style="font-weight:400; color:#a0a0a0;">(optional)</span></label>
+      <input type="text" id="msgName" placeholder="Leave blank to stay anonymous" maxlength="40">
+      <p class="hint">If you enter your name, it will be shown publicly next to your message. Leave it blank to send anonymously — no one will know it was you.</p>
+
+      <button class="submit-btn" id="msgSubmitBtn" onclick="submitMessage()">Send message</button>
+      <div class="status-msg" id="msgStatus"></div>
+    </div>
+
+    <div class="section-head" style="margin-top:8px;">
+      <h2>What people are saying</h2>
+    </div>
+    <div class="feed" id="messageFeed">
+      <div class="loading-dots">loading messages...</div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLY TO PERFORM PANEL ===================== -->
+  <div class="panel" id="panel-perform">
+    <div class="section-head">
+      <h2>Apply to perform</h2>
+      <p>Want to take the stage at the farewell? Tell us what you've got planned. Only the host admins can see these applications — they will not be shown publicly.</p>
+    </div>
+
+    <div class="card">
+      <label>Your name</label>
+      <input type="text" id="appName" placeholder="Full name" maxlength="50">
+
+      <label>What do you want to perform?</label>
+      <textarea id="appAct" placeholder="E.g. a dance, a song, stand-up, a skit..."></textarea>
+
+      <label>Your phone number</label>
+      <input type="tel" id="appPhone" placeholder="So we can contact you" maxlength="20">
+
+      <button class="submit-btn" id="appSubmitBtn" onclick="submitApplication()">Submit application</button>
+      <div class="status-msg" id="appStatus"></div>
+      <p class="notice"><strong>Private:</strong> this application is only visible to the admins (Mufarriz, Farhan, Prabal) and won't appear anywhere on the public site.</p>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATIONS PANEL (admin only) ===================== -->
+  <div class="panel" id="panel-applications">
+    <div class="section-head">
+      <h2>Performance applications</h2>
+      <p>Visible only to logged-in admins.</p>
+    </div>
+    <div id="applicationsList"></div>
+  </div>
+
+</div>
+
+<footer>
+  After Glow · Farewell 2026–27
+  <br>
+  <button class="seal" id="adminSealBtn" onclick="openAdminModal()" aria-label="admin"></button>
+</footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <h3>Admin login</h3>
+    <p class="sub">Enter your 6-digit code</p>
+    <input type="text" id="adminCodeInput" maxlength="6" inputmode="numeric" placeholder="••••••">
+    <div class="modal-error" id="adminError">Invalid code</div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeAdminModal()">Cancel</button>
+      <button class="modal-submit" onclick="tryAdminLogin()">Enter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ SETUP: paste these two values from Supabase (see README) ============
+const SUPABASE_URL = "https://jurgylalbaeqwrskfrqa.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_8sujZjBWJ7EZQ83PJ-sdLA_y3XBOr3Q";
+// ==================================================================================
+
+let currentAdmin = null;   // admin's name when logged in
+let adminCode = null;      // kept in memory only, sent to the server for each admin action
+let selectedFlair = null;
+
+const configured = !SUPABASE_URL.startsWith("PASTE") && !SUPABASE_KEY.startsWith("PASTE");
+
+async function api(path, options = {}){
+  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    ...options,
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+  if(!res.ok){
+    const t = await res.text();
+    throw new Error(t || res.statusText);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+function rpc(name, body){
+  return api("rpc/" + name, { method: "POST", body: JSON.stringify(body) });
+}
+
+// ---------------- TABS ----------------
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'applications' && currentAdmin){
+      loadApplications();
+    }
+  });
+});
+
+// ---------------- FLAIR ----------------
+function selectFlair(type){
+  selectedFlair = type;
+  document.getElementById('flairQuestion').classList.toggle('selected', type === 'question');
+  document.getElementById('flairSuggestion').classList.toggle('selected', type === 'suggestion');
+}
+
+// ---------------- UTIL ----------------
+function escapeHTML(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+function timeAgo(ts){
+  const diff = Date.now() - ts;
+  const min = Math.floor(diff/60000);
+  if(min < 1) return 'just now';
+  if(min < 60) return min + 'm ago';
+  const hr = Math.floor(min/60);
+  if(hr < 24) return hr + 'h ago';
+  return Math.floor(hr/24) + 'd ago';
+}
+
+// ---------------- MESSAGES ----------------
+async function loadMessages(){
+  const feed = document.getElementById('messageFeed');
+  if(!configured){
+    feed.innerHTML = '<div class="empty-state">Site not connected to its database yet. See the README setup steps.</div>';
+    return;
+  }
+  try{
+    const rows = await api("messages?select=*&order=created_at.desc");
+    renderMessages(rows.map(r => ({
+      id: r.id,
+      text: r.text,
+      name: r.name,
+      flair: r.flair,
+      createdAt: new Date(r.created_at).getTime(),
+      reply: r.reply_text ? { by: r.reply_by, text: r.reply_text } : null
+    })));
+  }catch(e){
+    feed.innerHTML = '<div class="empty-state">Couldn\'t load messages. Try refreshing.</div>';
+  }
+}
+
+function renderMessages(messages){
+  const feed = document.getElementById('messageFeed');
+  if(messages.length === 0){
+    feed.innerHTML = '<div class="empty-state">No messages yet. Be the first to say something.</div>';
+    return;
+  }
+  feed.innerHTML = messages.map(m => {
+    const authorHTML = m.name
+      ? `<span class="msg-author">${escapeHTML(m.name)}</span>`
+      : `<span class="msg-author anon">Anonymous</span>`;
+    const badgeHTML = m.flair
+      ? `<span class="badge ${m.flair}">${m.flair === 'question' ? '❓ Question' : '💡 Suggestion'}</span>`
+      : '';
+    let replyHTML = '';
+    if(m.reply){
+      replyHTML = `<div class="reply-box">
+        <div class="reply-label">Reply from ${escapeHTML(m.reply.by)}</div>
+        <p class="reply-text">${escapeHTML(m.reply.text)}</p>
+      </div>`;
+    }
+    let adminReplyHTML = '';
+    if(currentAdmin && !m.reply){
+      adminReplyHTML = `<div class="admin-reply-area">
+        <textarea id="replyInput-${m.id}" placeholder="Write a reply as ${escapeHTML(currentAdmin)}..."></textarea>
+        <button class="admin-reply-btn" onclick="sendReply('${m.id}')">Post reply</button>
+      </div>`;
+    }
+    return `<div class="msg-card">
+      <div class="msg-top">${authorHTML}${badgeHTML}</div>
+      <p class="msg-text">${escapeHTML(m.text)}</p>
+      <div class="msg-time">${timeAgo(m.createdAt)}</div>
+      ${replyHTML}
+      ${adminReplyHTML}
+    </div>`;
+  }).join('');
+}
+
+async function submitMessage(){
+  const textEl = document.getElementById('msgText');
+  const nameEl = document.getElementById('msgName');
+  const statusEl = document.getElementById('msgStatus');
+  const btn = document.getElementById('msgSubmitBtn');
+  const text = textEl.value.trim();
+  const name = nameEl.value.trim();
+
+  statusEl.className = 'status-msg';
+  if(!configured){
+    statusEl.textContent = 'Site is not connected to its database yet (see README).';
+    statusEl.classList.add('error');
+    return;
+  }
+  if(!text){
+    statusEl.textContent = 'Please write a message before sending.';
+    statusEl.classList.add('error');
+    return;
+  }
+  if(!selectedFlair){
+    statusEl.textContent = 'Please choose a flair: question or suggestion.';
+    statusEl.classList.add('error');
+    return;
+  }
+
+  btn.disabled = true;
+  try{
+    await api("messages", {
+      method: "POST",
+      headers: { "Prefer": "return=minimal" },
+      body: JSON.stringify({ text: text, name: name || null, flair: selectedFlair })
+    });
+    statusEl.textContent = 'Message sent!';
+    statusEl.classList.add('success');
+    textEl.value = '';
+    nameEl.value = '';
+    selectedFlair = null;
+    document.getElementById('flairQuestion').classList.remove('selected');
+    document.getElementById('flairSuggestion').classList.remove('selected');
+    loadMessages();
+  }catch(e){
+    statusEl.textContent = 'Something went wrong. Please try again.';
+    statusEl.classList.add('error');
+  }finally{
+    btn.disabled = false;
+    setTimeout(() => { statusEl.className = 'status-msg'; }, 4000);
+  }
+}
+
+async function sendReply(msgId){
+  if(!currentAdmin || !adminCode) return;
+  const textarea = document.getElementById('replyInput-' + msgId);
+  const replyText = textarea.value.trim();
+  if(!replyText) return;
+  try{
+    await rpc("reply_to_message", { code_input: adminCode, message_id: msgId, reply_input: replyText });
+    loadMessages();
+  }catch(e){
+    alert('Could not post reply. Please try again.');
+  }
+}
+
+// ---------------- APPLY TO PERFORM ----------------
+async function submitApplication(){
+  const nameEl = document.getElementById('appName');
+  const actEl = document.getElementById('appAct');
+  const phoneEl = document.getElementById('appPhone');
+  const statusEl = document.getElementById('appStatus');
+  const btn = document.getElementById('appSubmitBtn');
+
+  const name = nameEl.value.trim();
+  const act = actEl.value.trim();
+  const phone = phoneEl.value.trim();
+
+  statusEl.className = 'status-msg';
+  if(!configured){
+    statusEl.textContent = 'Site is not connected to its database yet (see README).';
+    statusEl.classList.add('error');
+    return;
+  }
+  if(!name || !act || !phone){
+    statusEl.textContent = 'Please fill in your name, what you want to perform, and your phone number.';
+    statusEl.classList.add('error');
+    return;
+  }
+
+  btn.disabled = true;
+  try{
+    await api("applications", {
+      method: "POST",
+      headers: { "Prefer": "return=minimal" },
+      body: JSON.stringify({ name: name, act: act, phone: phone })
+    });
+    statusEl.textContent = 'Application submitted! We\'ll contact you if selected.';
+    statusEl.classList.add('success');
+    nameEl.value = '';
+    actEl.value = '';
+    phoneEl.value = '';
+  }catch(e){
+    statusEl.textContent = 'Something went wrong. Please try again.';
+    statusEl.classList.add('error');
+  }finally{
+    btn.disabled = false;
+    setTimeout(() => { statusEl.className = 'status-msg'; }, 5000);
+  }
+}
+
+async function loadApplications(){
+  const list = document.getElementById('applicationsList');
+  if(!currentAdmin || !adminCode){
+    list.innerHTML = '<div class="lock-msg">Admins only.</div>';
+    return;
+  }
+  list.innerHTML = '<div class="loading-dots">loading applications...</div>';
+  try{
+    const apps = await rpc("get_applications", { code_input: adminCode });
+    if(!apps || apps.length === 0){
+      list.innerHTML = '<div class="empty-state">No applications yet.</div>';
+      return;
+    }
+    list.innerHTML = apps.map(a => `
+      <div class="app-card">
+        <div class="label-line">Name</div>
+        <p class="value-line">${escapeHTML(a.name)}</p>
+        <div class="label-line">Wants to perform</div>
+        <p class="value-line">${escapeHTML(a.act)}</p>
+        <div class="label-line">Phone</div>
+        <p class="value-line">${escapeHTML(a.phone)}</p>
+        <div class="msg-time">Applied ${timeAgo(new Date(a.created_at).getTime())}</div>
+      </div>
+    `).join('');
+  }catch(e){
+    list.innerHTML = '<div class="empty-state">Couldn\'t load applications.</div>';
+  }
+}
+
+// ---------------- ADMIN LOGIN (verified on the server) ----------------
+function openAdminModal(){
+  document.getElementById('adminModal').classList.add('active');
+  document.getElementById('adminCodeInput').value = '';
+  document.getElementById('adminError').style.display = 'none';
+  document.getElementById('adminCodeInput').focus();
+}
+function closeAdminModal(){
+  document.getElementById('adminModal').classList.remove('active');
+}
+async function tryAdminLogin(){
+  const code = document.getElementById('adminCodeInput').value.trim();
+  const errorEl = document.getElementById('adminError');
+  errorEl.style.display = 'none';
+  let name = null;
+  if(configured && /^\d{6}$/.test(code)){
+    try{ name = await rpc("admin_login", { code_input: code }); }catch(e){ name = null; }
+  }
+  if(name){
+    currentAdmin = name;
+    adminCode = code;
+    closeAdminModal();
+    document.getElementById('adminBar').classList.add('active');
+    document.getElementById('adminName').textContent = 'Logged in as ' + currentAdmin;
+    document.getElementById('appsTabBtn').style.display = 'block';
+    loadMessages();
+  } else {
+    errorEl.textContent = 'Invalid code';
+    errorEl.style.display = 'block';
+  }
+}
+document.getElementById('adminCodeInput').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') tryAdminLogin();
+});
+
+function adminLogout(){
+  currentAdmin = null;
+  adminCode = null;
+  document.getElementById('adminBar').classList.remove('active');
+  document.getElementById('appsTabBtn').style.display = 'none';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="messages"]').classList.add('active');
+  document.getElementById('panel-messages').classList.add('active');
+  loadMessages();
+}
+
+// ---------------- INIT ----------------
+loadMessages();
+</script>
+
+</body>
+</html>
